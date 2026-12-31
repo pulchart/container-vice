@@ -47,6 +47,12 @@ RUN dnf install -y --setopt=install_weak_deps=False \
     && dnf clean all
 COPY --from=build /opt/vice /opt/vice
 ENV PATH=/opt/vice/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+# the base image names itself here
+LABEL org.opencontainers.image.title="vice" \
+      org.opencontainers.image.source="https://github.com/pulchart/container-vice" \
+      org.opencontainers.image.url="https://github.com/pulchart/container-vice" \
+      org.opencontainers.image.vendor="pulchart" \
+      org.opencontainers.image.licenses="NOASSERTION"
 
 
 # the tests of the VICE fork in the finished image, not a part of it
