@@ -4,7 +4,7 @@
 ARG FEDORA_VERSION=45
 ARG VICE_REPO=https://github.com/pulchart/vice.git
 # renovate: datasource=git-refs depName=https://github.com/pulchart/vice currentValue=jpu
-ARG VICE_COMMIT=2839f702db50d44e1e4175b13aed839132c0e505
+ARG VICE_COMMIT=b33b30abfc088909103f112641adcadc8e6dd2f5
 
 # the VICE source; podman build --build-context vice-source=<dir> takes
 # <dir>/src instead
