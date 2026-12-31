@@ -1,6 +1,6 @@
 # container-vice
 
-Image with the Commodore emulator [VICE](https://github.com/pulchart/vice) without a window, for tests in workflows and on a computer. The VICE in it has the [sd2iec](https://github.com/pulchart/sd2iec) as a drive type, which runs the real firmware.
+Image with the Commodore emulator [VICE](https://github.com/pulchart/vice) for headless tests in workflows and on a computer. The VICE in it has the [sd2iec](https://github.com/pulchart/sd2iec) as a drive type, which runs the real firmware.
 
 ## Image
 
@@ -27,7 +27,7 @@ podman run --rm -v "$PWD:/work:z" -w /work ghcr.io/pulchart/vice sh -ec '
   mkfs.fat -C card.img 65536
   mcopy -i card.img test.prg ::TEST.PRG
   x64sc -default -warp -debugcart -limitcycles 60000000 -exitscreenshot screen.png \
-    -drive8type 5344 -drive8truedrive -drive8sd2iecfirmware sd2iec-larsp.bin -drive8sd2ieccard card.img \
+    -drive8type 5344 -drive8truedrive -dossd2ieclarsp sd2iec-larsp.bin -drive8sd2ieccard card.img \
     -keybuf "load\"test*\",8\\x0drun\\x0d"'
 ```
 
